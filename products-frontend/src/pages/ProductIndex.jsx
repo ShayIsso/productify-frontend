@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { productService } from '../services/product.service'
 import { ProductList } from '../cmps/ProductList'
 import { Loader } from '../cmps/Loader'
@@ -38,6 +39,7 @@ export function ProductIndex() {
             <header>
                 <h2>Product Index</h2>
             </header>
+            <Link to={`/product/edit`} className="btn edit-btn">Add Product</Link>
             {isLoading ? <Loader /> : <ProductList products={products} onRemoveProduct={onRemoveProduct} />}
         </section>
     )

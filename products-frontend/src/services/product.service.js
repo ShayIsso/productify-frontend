@@ -6,7 +6,8 @@ const PRODUCT_KEY = 'productDB'
 export const productService = {
     query,
     getById,
-    remove
+    remove,
+    getEmptyProduct
 }
 
 _initProductDB()
@@ -25,7 +26,7 @@ async function query() {
     return products
 }
 
-function getById(productId) {
+async function getById(productId) {
     return storageService.get(PRODUCT_KEY, productId)
 }
 
@@ -33,3 +34,39 @@ async function remove(productId) {
     await storageService.remove(PRODUCT_KEY, productId)
 }
 
+function getEmptyProduct(
+    name = '',
+    sku = '',
+    description = '',
+    type = 'vegetable',
+    marketingDate = ''
+) {
+    return {
+        name,
+        sku,
+        description: description || _generateRandomText(_getRandomInt(20, 60)),
+        type: type || _getRandomValue(['vegetable', 'fruit', 'field']),
+        marketingDate: marketingDate || _getToday()
+    }
+}
+
+function _getToday() {
+    return new Date().toISOString().split('T')[0]
+}
+
+function _getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
+function _getRandomValue(arr) {
+    return arr[Math.floor(Math.random() * arr.length)]
+}
+
+function _generateRandomText(length = 20) {
+    const words = ['fresh', 'organic', 'premium', 'natural', 'product', 'best', 'farm', 'field', 'seasonal']
+    let text = ''
+    while (text.length < length) {
+        text += words[Math.floor(Math.random() * words.length)] + ' '
+    }
+    return text.trim()
+}
