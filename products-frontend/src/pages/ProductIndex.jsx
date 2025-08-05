@@ -23,12 +23,22 @@ export function ProductIndex() {
         }
     }
 
+    async function onRemoveProduct(productId) {
+        try {
+            await productService.remove(productId)
+            setProducts(prevProducts =>
+                prevProducts.filter(product => product._id !== productId))
+        } catch (err) {
+            console.log('Failed to delete product')
+        }
+    }
+
     return (
         <section className="product-index">
             <header>
                 <h2>Product Index</h2>
             </header>
-            {isLoading ? <Loader /> : <ProductList products={products} />}
+            {isLoading ? <Loader /> : <ProductList products={products} onRemoveProduct={onRemoveProduct} />}
         </section>
     )
 }
