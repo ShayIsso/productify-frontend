@@ -1,4 +1,4 @@
-import { useState, useEffect, use } from 'react'
+import { useState, useEffect } from 'react'
 import { productService } from '../services/product.service'
 import { ProductList } from '../cmps/ProductList'
 import { Loader } from '../cmps/Loader'
