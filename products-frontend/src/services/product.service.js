@@ -7,6 +7,7 @@ export const productService = {
     query,
     getById,
     remove,
+    save,
     getEmptyProduct
 }
 
@@ -32,6 +33,14 @@ async function getById(productId) {
 
 async function remove(productId) {
     await storageService.remove(PRODUCT_KEY, productId)
+}
+
+async function save(productToSave) {
+    if (productToSave._id) {
+        return storageService.put(PRODUCT_KEY, productToSave)
+    } else {
+        return storageService.post(PRODUCT_KEY, productToSave)
+    }
 }
 
 function getEmptyProduct(

@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 
 import { productService } from '../services/product.service'
 import { Loader } from '../cmps/Loader'
+import { ProductForm } from '../cmps/ProductForm'
 
 export function ProductEdit() {
     const [productToEdit, setProductToEdit] = useState(() => productService.getEmptyProduct())
@@ -29,11 +30,21 @@ export function ProductEdit() {
         }
     }
 
+    async function onSaveProduct(product) {
+        try {
+            await productService.save(product)
+            navigate('/product')
+        } catch (err) {
+            console.error('Failed to save product', err)
+        }
+    }
+
     if (isLoading) return <Loader />
 
     return (
         <section className="product-edit">
-            <h2>Product Edit</h2>
+            <h2>{productId ? 'Edit Product' : 'Add Product'}</h2>
+            <ProductForm product={productToEdit} onSaveProduct={onSaveProduct} />
         </section>
     )
 }
