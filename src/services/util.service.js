@@ -2,7 +2,8 @@ export const utilService = {
     makeId,
     saveToStorage,
     debounce,
-    getWeekAgo
+    getWeekAgo,
+    isValidDate
 }
 
 function makeId(length = 5) {
@@ -16,13 +17,17 @@ function makeId(length = 5) {
 
 
 function saveToStorage(key, value) {
-  localStorage.setItem(key, JSON.stringify(value))
+    localStorage.setItem(key, JSON.stringify(value))
 }
 
 function getWeekAgo() {
-  const d = new Date()
-  d.setDate(d.getDate() - 7)
-  return d.toISOString().split('T')[0] // YYYY-MM-DD
+    const d = new Date()
+    d.setDate(d.getDate() - 7)
+    return d.toISOString().split('T')[0] // YYYY-MM-DD
+}
+
+function isValidDate(str) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(str)
 }
 
 export function debounce(func, delay) {
@@ -47,4 +52,3 @@ export function getExistingProperties(obj) {
     }
     return truthyObj
 }
-
