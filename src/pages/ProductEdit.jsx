@@ -39,12 +39,16 @@ export function ProductEdit() {
         }
     }
 
+    function onCancel() {
+        navigate('/product')
+    }
+
     if (isLoading) return <Loader />
 
     return (
         <section className="product-edit">
             <h2>{productId ? 'Edit Product' : 'Add Product'}</h2>
-            <ProductForm product={productToEdit} onSaveProduct={onSaveProduct} />
+            <ProductForm product={productToEdit} onSaveProduct={onSaveProduct} onCancel={onCancel}/>
         </section>
     )
 }

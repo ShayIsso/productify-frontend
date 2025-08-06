@@ -35,47 +35,58 @@ async function remove(productId) {
     await storageService.remove(PRODUCT_KEY, productId)
 }
 
-async function save(productToSave) {
-    if (productToSave._id) {
-        return storageService.put(PRODUCT_KEY, productToSave)
-    } else {
-        return storageService.post(PRODUCT_KEY, productToSave)
-    }
+async function save(product) {
+  const items = await storageService.query(PRODUCT_KEY)
+
+  if (product._id) {
+    const existing = items.find(p => p._id === product._id)
+    return storageService.put(PRODUCT_KEY, {
+      ...product,
+      number: existing?.number ?? product.number ?? 0
+    })
+  } else {
+    const nextNumber = (items.length ? Math.max(...items.map(p => p.number || 0)) : 0) + 1
+    return storageService.post(PRODUCT_KEY, {
+      ...product,
+      number: nextNumber
+    })
+  }
 }
 
-function getEmptyProduct(
-    name = '',
-    sku = '',
-    description = '',
-    type = 'vegetable',
-    marketingDate = ''
-) {
+
+export function getEmptyProduct() {
     return {
-        name,
-        sku,
-        description: description || _generateRandomText(_getRandomInt(20, 60)),
-        type: type || _getRandomValue(['vegetable', 'fruit', 'field']),
-        marketingDate: marketingDate || _getToday()
+        name: '',
+        sku: '',
+        description: '',
+        type: '',
+        marketingDate: _getWeekAgo()
     }
 }
 
-function _getToday() {
-    return new Date().toISOString().split('T')[0]
+function _getWeekAgo() {
+    const d = new Date()
+    d.setDate(d.getDate() - 7)
+    return d.toISOString().split('T')[0] // YYYY-MM-DD
 }
 
-function _getRandomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min
-}
+// function _getToday() {
+//     return new Date().toISOString().split('T')[0]
+// }
 
-function _getRandomValue(arr) {
-    return arr[Math.floor(Math.random() * arr.length)]
-}
+// function _getRandomInt(min, max) {
+//     return Math.floor(Math.random() * (max - min + 1)) + min
+// }
 
-function _generateRandomText(length = 20) {
-    const words = ['fresh', 'organic', 'premium', 'natural', 'product', 'best', 'farm', 'field', 'seasonal']
-    let text = ''
-    while (text.length < length) {
-        text += words[Math.floor(Math.random() * words.length)] + ' '
-    }
-    return text.trim()
-}
+// function _getRandomValue(arr) {
+//     return arr[Math.floor(Math.random() * arr.length)]
+// }
+
+// function _generateRandomText(length = 20) {
+//     const words = ['fresh', 'organic', 'premium', 'natural', 'product', 'best', 'farm', 'field', 'seasonal']
+//     let text = ''
+//     while (text.length < length) {
+//         text += words[Math.floor(Math.random() * words.length)] + ' '
+//     }
+//     return text.trim()
+// }

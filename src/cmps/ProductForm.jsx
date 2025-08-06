@@ -1,17 +1,40 @@
 import { useForm } from "../customHooks/useForm"
 
-export function ProductForm({ product, onSaveProduct }) {
+export function ProductForm({ product, onSaveProduct, onCancel }) {
     const [formData, handleChange] = useForm(product)
-
-    function handleSubmit(ev) {
-        ev.preventDefault()
-        onSaveProduct(formData)
-    }
 
     const { name, sku, type, marketingDate, description } = formData
 
+    function handleSubmit(ev) {
+        ev.preventDefault()
+
+        const nameToSave = (name || '').trim()
+        const skuNum = Number(sku)
+
+        if (!nameToSave || nameToSave.length > 50) {
+            return alert('Name is required and must be up to 50 characters')
+        }
+
+        if (!Number.isFinite(skuNum) || skuNum < 0) {
+            return alert('SKU must be a positive number')
+        }
+
+        if (!type) {
+            return alert('Please select a product type')
+        }
+
+        onSaveProduct(formData)
+    }
+
     return (
-        <form className="product-form" onSubmit={handleSubmit}>
+        <form className="product-form" onSubmit={handleSubmit} noValidate>
+            {formData.number != null && (
+                <label>
+                    Product Number:
+                    <input type="text" value={formData.number} readOnly />
+                </label>
+            )}
+
             <label>
                 Name:
                 <input
@@ -20,6 +43,7 @@ export function ProductForm({ product, onSaveProduct }) {
                     value={name}
                     onChange={handleChange}
                     required
+                    maxLength={50}
                 />
             </label>
 
@@ -31,6 +55,7 @@ export function ProductForm({ product, onSaveProduct }) {
                     value={sku}
                     onChange={handleChange}
                     required
+                    min={0}
                 />
             </label>
 
@@ -64,7 +89,18 @@ export function ProductForm({ product, onSaveProduct }) {
                 />
             </label>
 
-            <button className="btn save-btn">Save</button>
+            <section className="form-actions flex space-between">
+                <button type="submit" className="btn save-btn">Save</button>
+                <button
+                    type="button"
+                    className="btn cancel-btn"
+                    onClick={() => {
+                        if (window.confirm('Cancel and discard changes?')) onCancel()
+                    }}
+                >
+                    Cancel
+                </button>
+            </section>
         </form>
     )
 }
