@@ -1,22 +1,36 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useMemo } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { productService } from '../services/product.service'
 import { ProductList } from '../cmps/ProductList'
 import { Loader } from '../cmps/Loader'
+import { ProductFilter } from '../cmps/ProductFilter'
+import { getExistingProperties } from '../services/util.service'
 
 export function ProductIndex() {
+    const [searchParams, setSearchParams] = useSearchParams()
     const [products, setProducts] = useState([])
     const [isLoading, setIsLoading] = useState(false)
 
-    useEffect(() => {
-        loadProducts()
-    }, [])
+    const filterBy = useMemo(
+        () => productService.getFilterFromSearchParams(searchParams),
+        [searchParams]
+    )
 
-    async function loadProducts() {
+    useEffect(() => {
+        loadProducts(filterBy)
+    }, [filterBy])
+
+    function onSetFilter(partialFilter) {
+        const updatedFilter = { ...filterBy, ...partialFilter }
+        const paramsToSave = getExistingProperties(updatedFilter)
+        setSearchParams(paramsToSave, { replace: true })
+    }
+
+    async function loadProducts(filter) {
         try {
             setIsLoading(true)
-            const products = await productService.query()
-            setProducts(products)
+            const res = await productService.query(filter)
+            setProducts(res)
         } catch (err) {
             console.error('Failed to load products', err)
         } finally {
@@ -27,9 +41,8 @@ export function ProductIndex() {
     async function onRemoveProduct(productId) {
         try {
             await productService.remove(productId)
-            setProducts(prevProducts =>
-                prevProducts.filter(product => product._id !== productId))
-        } catch (err) {
+            setProducts(prev => prev.filter(p => p._id !== productId))
+        } catch {
             console.log('Failed to delete product')
         }
     }
@@ -38,9 +51,18 @@ export function ProductIndex() {
         <section className="product-index">
             <header>
                 <h2>Product Index</h2>
+                <Link to="/product/edit" className="btn edit-btn">Add Product</Link>
             </header>
-            <Link to={`/product/edit`} className="btn edit-btn">Add Product</Link>
-            {isLoading ? <Loader /> : <ProductList products={products} onRemoveProduct={onRemoveProduct} />}
+
+            <ProductFilter filterBy={filterBy} onSetFilterBy={onSetFilter} />
+
+            {isLoading ? (
+                <Loader />
+            ) : products.length === 0 ? (
+                <p className="empty-state">No products found.</p>
+            ) : (
+                <ProductList products={products} onRemoveProduct={onRemoveProduct} />
+            )}
         </section>
     )
 }

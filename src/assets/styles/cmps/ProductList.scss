@@ -1,25 +1,67 @@
 .product-list {
-  display: flex;
-  justify-content: center;
-}
+    display: flex;
+    justify-content: center;
 
-.product-list ul {
-  display: flex;
-  flex-flow: column wrap;
-  gap: 1em;
-  min-height: 445px;
-  margin-block: 0 0.5em;
-  list-style: none;
-  padding: 0;
-}
+    ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1em;
+        margin-block: 0 0.5em;
+        list-style: none;
+        padding: 0;
+        width: 100%;
+        max-width: 1200px;
+    }
 
-.product-list li {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  max-width: 250px;
-  margin: 0.5em;
-  background-color: var(--clr1bg);
-  border-radius: 4px;
-  box-shadow: #00000026 1.95px 1.95px 2.6px;
+    .product-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; // Changed from space-around to space-between
+        background-color: var(--clr1bg);
+        border-radius: 4px;
+        box-shadow: #00000026 1.95px 1.95px 2.6px;
+        overflow: hidden; // Ensures rounded corners work with child elements
+        transition: transform 0.2s;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+    }
+
+    .product-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        background-color: #000000c9;
+        transition: transform 0.2s;
+        
+        .btn {
+            padding: 0.5em 1em;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+
+            &.delete-btn {
+                background-color: #ff4757;
+                color: white;
+
+                &:hover {
+                    background-color: #ff3838;
+                }
+            }
+
+            &.edit-btn {
+                background-color: #3742fa;
+                color: white;
+
+                &:hover {
+                    background-color: #2f32e2;
+                }
+            }
+        }
+    }
 }

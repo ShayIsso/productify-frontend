@@ -1,38 +1,59 @@
 import { storageService } from "./async-storage.service"
-import products from './data/product.json' assert {type: 'json'}
+import { utilService } from "./util.service"
+
+import products from './data/product.json'
 
 const PRODUCT_KEY = 'productDB'
 
 export const productService = {
-    query,
-    getById,
-    remove,
-    save,
-    getEmptyProduct
+  query,
+  getById,
+  remove,
+  save,
+  getDefaultFilter,
+  getEmptyProduct,
+  getFilterFromSearchParams
 }
 
 _initProductDB()
 
-function _saveToStorage(key, value) {
-    localStorage.setItem(key, JSON.stringify(value))
-}
 
 function _initProductDB() {
-    const stored = JSON.parse(localStorage.getItem(PRODUCT_KEY))
-    if (!stored || !stored.length) _saveToStorage(PRODUCT_KEY, products)
+  const stored = JSON.parse(localStorage.getItem(PRODUCT_KEY))
+  if (!stored || !stored.length) utilService.saveToStorage(PRODUCT_KEY, products)
 }
 
-async function query() {
-    let products = await storageService.query(PRODUCT_KEY)
-    return products
+async function query(filterBy = {}) {
+  console.log('🔍 QUERY with filter:', filterBy) // פה רואים את הקריאות האמיתיות
+  const products = await storageService.query(PRODUCT_KEY)
+
+  const term = (filterBy.term || '').toLowerCase().trim()
+  const type = filterBy.type || ''
+  const from = filterBy.dateFrom || ''
+  const to = filterBy.dateTo || ''
+
+  return products.filter(product => {
+    if (type && product.type !== type) return false
+
+    if (term) {
+      const searchText = ((product.name || '') + ' ' + (product.sku || '')).toLowerCase()
+      if (!searchText.includes(term)) return false
+    }
+
+    const productDate = product.marketingDate || ''
+    if (from && productDate < from) return false
+    if (to && productDate > to) return false
+
+    return true
+  })
 }
 
 async function getById(productId) {
-    return storageService.get(PRODUCT_KEY, productId)
+  return storageService.get(PRODUCT_KEY, productId)
 }
 
 async function remove(productId) {
-    await storageService.remove(PRODUCT_KEY, productId)
+  await storageService.remove(PRODUCT_KEY, productId)
 }
 
 async function save(product) {
@@ -53,22 +74,50 @@ async function save(product) {
   }
 }
 
+function getFilterFromSearchParams(searchParams) {
+  const filterBy = getDefaultFilter()
 
-export function getEmptyProduct() {
-    return {
-        name: '',
-        sku: '',
-        description: '',
-        type: '',
-        marketingDate: _getWeekAgo()
-    }
+  const term = searchParams.get('term')
+  if (term) filterBy.term = term.trim().slice(0, 80)
+
+  const type = searchParams.get('type')
+  if (['vegetable', 'fruit', 'field'].includes(type)) {
+    filterBy.type = type
+  }
+
+  const dateFrom = searchParams.get('dateFrom')
+  if (isValidDate(dateFrom)) filterBy.dateFrom = dateFrom
+
+  const dateTo = searchParams.get('dateTo')
+  if (isValidDate(dateTo)) filterBy.dateTo = dateTo
+
+  return filterBy
 }
 
-function _getWeekAgo() {
-    const d = new Date()
-    d.setDate(d.getDate() - 7)
-    return d.toISOString().split('T')[0] // YYYY-MM-DD
+function isValidDate(str) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(str)
 }
+
+function getDefaultFilter() {
+  return {
+    term: '',
+    type: '',
+    dateFrom: '',
+    dateTo: ''
+  }
+}
+
+function getEmptyProduct() {
+  return {
+    name: '',
+    sku: '',
+    description: '',
+    type: '',
+    marketingDate: utilService.getWeekAgo()
+  }
+}
+
+
 
 // function _getToday() {
 //     return new Date().toISOString().split('T')[0]

@@ -52,7 +52,7 @@ export function ProductForm({ product, onSaveProduct, onCancel }) {
                 <input
                     type="number"
                     name="sku"
-                    value={sku}
+                    value={sku === 0 || sku ? sku : ''}
                     onChange={handleChange}
                     required
                     min={0}
