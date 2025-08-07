@@ -48,7 +48,7 @@ export function ProductEdit() {
     return (
         <section className="product-edit">
             <h2>{productId ? 'Edit Product' : 'Add Product'}</h2>
-            <ProductForm product={productToEdit} onSaveProduct={onSaveProduct} onCancel={onCancel}/>
+            <ProductForm product={productToEdit} onSaveProduct={onSaveProduct} onCancel={onCancel} />
         </section>
     )
 }

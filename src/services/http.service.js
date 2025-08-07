@@ -4,7 +4,7 @@ const BASE_URL = process.env.NODE_ENV === 'production'
     ? '/api/'
     : (import.meta?.env?.VITE_API_URL || 'http://localhost:3030/api/')
 
-const axios = Axios.create({ 
+const axios = Axios.create({
     withCredentials: true,
     timeout: 10000
 })
