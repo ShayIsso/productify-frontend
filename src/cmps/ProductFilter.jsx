@@ -1,14 +1,14 @@
 import { useEffect, useMemo } from 'react'
 import { debounce } from '../services/util.service'
 import { useFormRegister } from '../customHooks/useFormRegister'
+import { FaSearch, FaTimes } from 'react-icons/fa'
+import { DateRangePicker } from './DateRangePicker'
 
 const DEFAULT_FILTER = { term: '', type: '', dateFrom: '', dateTo: '' }
 
 export function ProductFilter({ filterBy, onSetFilterBy }) {
     const debouncedSet = useMemo(() => debounce(onSetFilterBy, 400), [onSetFilterBy])
-
     const [register, setFields] = useFormRegister(filterBy, debouncedSet)
-
 
     useEffect(() => {
         setFields(prev =>
@@ -20,9 +20,21 @@ export function ProductFilter({ filterBy, onSetFilterBy }) {
         onSetFilterBy(DEFAULT_FILTER)
     }
 
+    function handleDateChange(field, value) {
+        setFields(prev => ({ ...prev, [field]: value }))
+    }
+
     return (
         <form className="product-filter" onSubmit={e => e.preventDefault()}>
-            <input {...register('term')} placeholder="Search by name..." autoComplete="off" />
+            <div className="input-icon search">
+                <FaSearch />
+                <input
+                    {...register('term')}
+                    type="text"
+                    placeholder="Search by name…"
+                    autoComplete="off"
+                />
+            </div>
 
             <select {...register('type')}>
                 <option value="">All types</option>
@@ -31,15 +43,15 @@ export function ProductFilter({ filterBy, onSetFilterBy }) {
                 <option value="field">Field</option>
             </select>
 
-            <div className="date-filter">
-                <label htmlFor='dateFrom'>From date:</label>
-                <input {...register('dateFrom', 'date')} title="From date" />
+            <DateRangePicker
+                dateFrom={filterBy.dateFrom}
+                dateTo={filterBy.dateTo}
+                onDateChange={handleDateChange}
+            />
 
-                <label htmlFor='dateTo'>To date:</label>
-                <input {...register('dateTo', 'date')} title="To date" />
-            </div>
-
-            <button type="button" className="btn clear-btn" onClick={onClear}>Clear</button>
+            <button type="button" className="clear-btn" onClick={onClear}>
+                <FaTimes /> Clear
+            </button>
         </form>
     )
 }
