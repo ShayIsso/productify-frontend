@@ -11,7 +11,8 @@ export function ProductFilter({ filterBy, onSetFilterBy }) {
 
 
     useEffect(() => {
-        setFields(filterBy)
+        setFields(prev =>
+            JSON.stringify(prev) === JSON.stringify(filterBy) ? prev : { ...filterBy })
     }, [filterBy, setFields])
 
     function onClear() {
