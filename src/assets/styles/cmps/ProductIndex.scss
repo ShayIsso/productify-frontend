@@ -1,4 +1,17 @@
 .product-index {
-  display: grid;
-  grid-template-rows: auto auto minmax(460px, 1fr) auto;
+  .index-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .add {
+      color: var(--clr-primary);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: #1b5e20;
+      }
+    }
+  }
 }

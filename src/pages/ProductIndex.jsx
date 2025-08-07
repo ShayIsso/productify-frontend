@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { NavLink, useSearchParams } from 'react-router-dom'
 import { productService } from '../services/product.service'
 import { ProductList } from '../cmps/ProductList'
 import { Loader } from '../cmps/Loader'
@@ -49,9 +49,9 @@ export function ProductIndex() {
 
     return (
         <section className="product-index container flow">
-            <header>
+            <header className="index-header">
                 <h2>Product Index</h2>
-                <Link to="/product/edit" className="btn edit-btn">Add Product</Link>
+                <NavLink to="/product/edit" className="btn add">+ Add Product</NavLink>
             </header>
 
             <ProductFilter filterBy={filterBy} onSetFilterBy={onSetFilter} />

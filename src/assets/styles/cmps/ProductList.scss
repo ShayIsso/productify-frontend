@@ -1,67 +1,41 @@
 .product-list {
+  display: grid;
+  gap: 1.5em;                                   
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-block: 1.5em;
+
+  
+  .product-item {
+    list-style: none;
+    height: 100%;
+    display: block;
+  }
+
+  
+  .actions {
+    margin-top: auto;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    background: var(--clr-light);
+    border-top: 1px solid var(--clr-border);
+    padding: .75em 1em;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
 
-    ul {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 1em;
-        margin-block: 0 0.5em;
-        list-style: none;
-        padding: 0;
-        width: 100%;
-        max-width: 1200px;
+    .btn {
+      color: #fff;
+      border: none;
+      padding: .35em 1.1em;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      cursor: pointer;
     }
 
-    .product-item {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between; // Changed from space-around to space-between
-        background-color: var(--clr1bg);
-        border-radius: 4px;
-        box-shadow: #00000026 1.95px 1.95px 2.6px;
-        overflow: hidden; // Ensures rounded corners work with child elements
-        transition: transform 0.2s;
+    .delete { background: var(--clr-danger); }
+    .edit   { background: var(--clr-accent); }
+  }
 
-        &:hover {
-            transform: translateY(-2px);
-        }
-    }
-
-    .product-actions {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px;
-        background-color: #000000c9;
-        transition: transform 0.2s;
-        
-        .btn {
-            padding: 0.5em 1em;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s;
-
-            &.delete-btn {
-                background-color: #ff4757;
-                color: white;
-
-                &:hover {
-                    background-color: #ff3838;
-                }
-            }
-
-            &.edit-btn {
-                background-color: #3742fa;
-                color: white;
-
-                &:hover {
-                    background-color: #2f32e2;
-                }
-            }
-        }
-    }
+  
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
 }

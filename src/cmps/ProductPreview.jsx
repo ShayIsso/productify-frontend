@@ -1,26 +1,32 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom"
 
-export function ProductPreview({ product }) {
-
+export function ProductPreview({ product, onRemove }) {
     const { _id, number, name, sku, type, marketingDate, description } = product
 
     return (
-        <article className="product-preview">
-            <h1 className="product-name">
-                <Link to={`/products/${_id}`}>{name}</Link>
-            </h1>
-            <p><strong>#</strong> {number}</p>
-            <p><strong>SKU:</strong> {sku}</p>
-            <p><strong>Type:</strong> {type}</p>
-            <p><strong>Marketing Date:</strong> {formatDate(marketingDate)}</p>
-            {description && (
-                <p><strong>Description:</strong> {description}</p>
-            )}
+        <article className="product-card">
+            <div className="card-icons">
+                <Link to={`/product/edit/${_id}`} className="icon-btn edit">✏️</Link>
+                <button className="icon-btn delete" onClick={() => onRemove(_id)}>✕</button>
+            </div>
+
+            <h3 className="name">{name}</h3>
+
+            <ul className="details">
+                <li><strong>#</strong> {number}</li>
+                <li><strong>SKU:</strong> {sku}</li>
+                <li><strong>Type:</strong> {type}</li>
+                <li><strong>Marketing:</strong> {formatDate(marketingDate)}</li>
+                {description && <li><strong>Description:</strong> {description}</li>}
+            </ul>
         </article>
     )
 }
 
-function formatDate(isoDate) {
-    if (!isoDate) return '-'
-    return new Date(isoDate).toLocaleDateString('en-GB')
+
+
+function formatDate(d) {
+    return d ? new Date(d).toLocaleDateString('en-GB') : '-'
 }
+
+

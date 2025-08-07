@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useEffectUpdate } from "./useEffectUpdate";
 
-export function useFormRegister(intialState = {}, callBack) {
+export function useFormRegister(initialState = {}, callBack) {
 
-    const [fields, setFields] = useState({ ...intialState })
+    const [fields, setFields] = useState({ ...initialState })
 
     useEffectUpdate(() => {
         callBack?.(fields)
