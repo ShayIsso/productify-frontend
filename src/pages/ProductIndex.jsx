@@ -1,10 +1,11 @@
 import { useState, useEffect, useMemo } from 'react'
-import { NavLink, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { productService } from '../services/product.service'
 import { ProductList } from '../cmps/ProductList'
 import { Loader } from '../cmps/Loader'
 import { ProductFilter } from '../cmps/ProductFilter'
 import { getExistingProperties } from '../services/util.service'
+import { FaPlus } from "react-icons/fa"
 
 export function ProductIndex() {
     const [searchParams, setSearchParams] = useSearchParams()
@@ -48,13 +49,15 @@ export function ProductIndex() {
     }
 
     return (
-        <section className="product-index container flow">
+        <section className="product-index container">
             <header className="index-header">
-                <h2>Product Index</h2>
-                <NavLink to="/product/edit" className="btn add">+ Add Product</NavLink>
-            </header>
+                <ProductFilter filterBy={filterBy} onSetFilterBy={onSetFilter} />
 
-            <ProductFilter filterBy={filterBy} onSetFilterBy={onSetFilter} />
+                <Link to="/product/edit" className="add">
+                    <FaPlus />
+                    Add Product
+                </Link>
+            </header>
 
             {isLoading ? (
                 <Loader />

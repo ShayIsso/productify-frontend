@@ -2,12 +2,25 @@
   .index-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 1.25rem;
+    margin-block-end: 1.25rem;
+
+    .filter-container {
+      flex: 1;
+    }
 
     .add {
-      color: var(--clr-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      font-size: 0.95rem;
       font-weight: 600;
-      text-decoration: none;
+      color: var(--clr-primary);
+      transition: color 0.2s;
+
+      svg {
+        font-size: 1rem;
+      }
 
       &:hover {
         color: #1b5e20;

@@ -11,10 +11,10 @@
 
   .card-icons {
     position: absolute;
-    top: 0.4em;
-    right: 0.4em;
+    top: 0.5em;
+    right: 0.5em;
     display: flex;
-    gap: 0.35em;
+    gap: 0.4em;
     z-index: 1;
   }
 
@@ -23,33 +23,33 @@
     height: 28px;
     font-size: 14px;
     border: none;
-    border-radius: 50%; 
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #fff;
     cursor: pointer;
     transition: background-color 0.2s ease;
+  }
 
-    &.edit {
-      background: var(--clr-accent);
+  .delete {
+    background: var(--clr-danger, #d32f2f);
 
-      &:hover {
-        background-color: #125ea7; 
-      }
+    &:hover {
+      background: #b71c1c;
     }
+  }
 
-    &.delete {
-      background: var(--clr-danger, #D32F2F); 
+  .edit {
+    background: var(--clr-accent);
 
-      &:hover {
-        background-color: #b71c1c;
-      }
+    &:hover {
+      background: #0d47a1;
     }
   }
 
   .name {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: var(--clr-primary);
     margin: 0;
@@ -65,6 +65,30 @@
       margin: 0.25em 0;
       font-size: 0.9rem;
       color: var(--clr-dark);
+    }
+  }
+
+  .type-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.25em 0.8em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 999px;
+    color: #fff;
+    text-transform: uppercase;
+    align-self: flex-start;
+
+    &.vegetable {
+      background-color: #4caf50; 
+    }
+
+    &.fruit {
+      background-color: #ff9800; 
+    }
+
+    &.field {
+      background-color: #9c27b0; 
     }
   }
 }

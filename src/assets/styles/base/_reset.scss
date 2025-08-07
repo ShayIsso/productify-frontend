@@ -10,6 +10,7 @@ html {
 }
 
 body {
+  background-color: #f9fbfc;
   margin: 0;
   padding: 0;
   max-width: 100vw;
@@ -19,12 +20,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin: 0 0 0.6em;
   line-height: 1.2;
 }
 
-img, video {
+img,
+video {
   display: block;
   max-width: 100%;
   height: auto;
@@ -36,13 +43,17 @@ a {
   cursor: pointer;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-input, button, textarea, select {
+input,
+button,
+textarea,
+select {
   font: inherit;
   border: none;
   outline: none;
