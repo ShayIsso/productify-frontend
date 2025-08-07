@@ -32,22 +32,6 @@
     transition: background-color 0.2s ease;
   }
 
-  .delete {
-    background: var(--clr-danger, #d32f2f);
-
-    &:hover {
-      background: #b71c1c;
-    }
-  }
-
-  .edit {
-    background: var(--clr-accent);
-
-    &:hover {
-      background: #0d47a1;
-    }
-  }
-
   .name {
     font-size: 1.1rem;
     font-weight: 600;
@@ -80,15 +64,15 @@
     align-self: flex-start;
 
     &.vegetable {
-      background-color: #4caf50; 
+      background-color: #4caf50;
     }
 
     &.fruit {
-      background-color: #ff9800; 
+      background-color: #ff9800;
     }
 
     &.field {
-      background-color: #9c27b0; 
+      background-color: #9c27b0;
     }
   }
 }
