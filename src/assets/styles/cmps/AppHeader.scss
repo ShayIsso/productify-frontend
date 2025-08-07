@@ -1,0 +1,51 @@
+.app-header {
+    background: var(--clr-light);
+    box-shadow: var(--shadow-light);
+    padding-block: 0.75em;
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--clr-primary);
+        user-select: none;
+        margin: 0;
+    }
+
+    .main-nav {
+        display: flex;
+        gap: 1rem;
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: var(--clr-dark);
+
+            &.active::after {
+                content: '';
+                position: absolute;
+                inset-inline: 0;
+                bottom: -0.25em;
+                height: 2px;
+                background: var(--clr-primary);
+                border-radius: 1px;
+            }
+
+            &:hover {
+                color: var(--clr-primary);
+            }
+        }
+    }
+
+    @media (max-width: 640px) {
+        .header-inner {
+            flex-direction: column;
+            gap: 0.5em;
+        }
+    }
+}

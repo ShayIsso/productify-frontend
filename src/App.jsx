@@ -2,21 +2,27 @@ import { Navigate, BrowserRouter as Router, Routes, Route } from 'react-router-d
 import { HomePage } from './pages/HomePage'
 import { ProductIndex } from './pages/ProductIndex'
 import { ProductEdit } from './pages/ProductEdit'
+import { AppHeader } from './cmps/AppHeader'
 
 export function App() {
   return (
     <Router>
-      <main className="app main-layout">
-        <Routes>
-          <Route path="/" element={< HomePage />} />
+      <div className="main-layout">
+        <AppHeader />
 
-          <Route path="/product" element={<ProductIndex />} />
-          <Route path="/product/edit/:productId" element={<ProductEdit />} />
-          <Route path="/product/edit" element={<ProductEdit />} />
+        <main className="flow">
+          <Routes>
+            <Route path="/" element={< HomePage />} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </main>
+            <Route path="/product" element={<ProductIndex />} />
+            <Route path="/product/edit/:productId" element={<ProductEdit />} />
+            <Route path="/product/edit" element={<ProductEdit />} />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+      </div>
+
     </Router>
   )
 }

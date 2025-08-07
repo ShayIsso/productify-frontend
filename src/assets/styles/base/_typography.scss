@@ -21,13 +21,21 @@
     font-display: swap;
 }
 
-// Global typography rules
-body {
-    font-family: $font-family-base;
-    font-weight: $font-weight-normal;
+h1, h2, h3 {
+  font-weight: 600;
+  margin-bottom: 0.5em;
+  line-height: 1.25;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: $font-family-base;
-    font-weight: $font-weight-semibold;
+p {
+  line-height: 1.6;
+  margin-bottom: 1em;
+}
+
+a {
+  color: var(--clr-primary);
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
 }

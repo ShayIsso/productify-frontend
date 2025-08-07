@@ -48,7 +48,7 @@ export function ProductIndex() {
     }
 
     return (
-        <section className="product-index">
+        <section className="product-index container flow">
             <header>
                 <h2>Product Index</h2>
                 <Link to="/product/edit" className="btn edit-btn">Add Product</Link>

@@ -1,10 +1,12 @@
 // Base
 @import "base/reset";
 @import "base/variables";
+@import "base/helpers";
 @import "base/typography";
 
 @import "layout/layout.scss";
 
+@import 'cmps/AppHeader.scss';
 @import 'cmps/Loader.scss';
 @import 'cmps/ProductIndex.scss';
 @import 'cmps/ProductList.scss';

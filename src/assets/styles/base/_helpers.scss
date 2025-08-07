@@ -1,0 +1,11 @@
+@mixin flex($dir: row, $align: center, $justify: space-between, $gap: .75rem) {
+  display: flex;
+  flex-direction: $dir;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+}
+
+.main-nav {
+  margin-inline-start: auto; 
+}
