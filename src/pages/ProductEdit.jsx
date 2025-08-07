@@ -46,7 +46,7 @@ export function ProductEdit() {
     if (isLoading) return <Loader />
 
     return (
-        <section className="product-edit">
+        <section className="product-edit container">
             <h2>{productId ? 'Edit Product' : 'Add Product'}</h2>
             <ProductForm product={productToEdit} onSaveProduct={onSaveProduct} onCancel={onCancel} />
         </section>
