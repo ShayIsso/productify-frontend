@@ -7,6 +7,7 @@ import { ProductFilter } from '../cmps/ProductFilter'
 import { getExistingProperties } from '../services/util.service'
 import { FaPlus } from "react-icons/fa"
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
+import { EmptyState } from '../cmps/EmptyState'
 
 export function ProductIndex() {
     const [searchParams, setSearchParams] = useSearchParams()
@@ -64,7 +65,7 @@ export function ProductIndex() {
             {isLoading ? (
                 <Loader />
             ) : products.length === 0 ? (
-                <p className="empty-state">No products found.</p>
+                < EmptyState onClear={() => onSetFilter(productService.getDefaultFilter())} />
             ) : (
                 <ProductList products={products} onRemoveProduct={onRemoveProduct} />
             )}
