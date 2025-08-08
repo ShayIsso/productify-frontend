@@ -43,11 +43,13 @@ export function ProductFilter({ filterBy, onSetFilterBy }) {
                 <option value="field">Field</option>
             </select>
 
-            <DateRangePicker
-                dateFrom={filterBy.dateFrom}
-                dateTo={filterBy.dateTo}
-                onDateChange={handleDateChange}
-            />
+            <div className="date-range">
+                <DateRangePicker
+                    dateFrom={filterBy.dateFrom}
+                    dateTo={filterBy.dateTo}
+                    onDateChange={handleDateChange}
+                />
+            </div>
 
             <button type="button" className="clear-btn" onClick={onClear}>
                 <FaTimes /> Clear
