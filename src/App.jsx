@@ -1,5 +1,6 @@
 import { Navigate, BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AppHeader } from './cmps/AppHeader'
+import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
 import { ProductIndex } from './pages/ProductIndex'
 import { ProductEdit } from './pages/ProductEdit'
@@ -16,6 +17,7 @@ export function App() {
         <main className="flow">
           <Routes>
             <Route path="/" element={< HomePage />} />
+            <Route path="/about" element={< AboutPage />} />
 
             <Route path="/product" element={<ProductIndex />} />
             <Route path="/product/edit/:productId" element={<ProductEdit />} />
