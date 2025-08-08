@@ -44,6 +44,14 @@ export function ProductForm({ product, onSaveProduct, onCancel }) {
                     aria-label="close"
                     onClick={() => setIsConfirmOpen(true)}
                     className="form-close-btn"
+                    sx={{
+                        color: 'red',
+                        backgroundColor: 'rgba(255,0,0,0.08)',
+                        '&:hover': {
+                            color: '#b30000',
+                            backgroundColor: 'rgba(255,0,0,0.15)'
+                        }
+                    }}
                 >
                     <CloseIcon />
                 </IconButton>
@@ -109,16 +117,7 @@ export function ProductForm({ product, onSaveProduct, onCancel }) {
                     />
                 </label>
 
-                <section className="form-actions flex space-between">
-                    <button type="submit" className="btn save-btn">Save</button>
-                    <button
-                        type="button"
-                        className="btn cancel-btn"
-                        onClick={() => setIsConfirmOpen(true)}
-                    >
-                        Cancel
-                    </button>
-                </section>
+                <button type="submit" className="btn save-btn">Save</button>
             </form>
 
             <ConfirmDialog
