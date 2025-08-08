@@ -7,11 +7,10 @@
 
 .main-layout main {
   flex: 1;
-  overflow-x: hidden;
 }
 
 .main-layout main.flow {
-  padding-block: 1.5em;
+  padding-block-start: 1.5em;
 }
 
 .container {

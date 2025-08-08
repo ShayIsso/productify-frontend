@@ -1,9 +1,9 @@
 .product-index {
   .index-header {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 1.25rem;
-    margin-block-end: 1.25rem;
+    gap: 16px;
 
     .filter-container {
       flex: 1;

@@ -1,8 +1,9 @@
 import { Navigate, BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { AppHeader } from './cmps/AppHeader'
 import { HomePage } from './pages/HomePage'
 import { ProductIndex } from './pages/ProductIndex'
 import { ProductEdit } from './pages/ProductEdit'
-import { AppHeader } from './cmps/AppHeader'
+import { AppFooter } from './cmps/AppFooter'
 
 export function App() {
   return (
@@ -21,6 +22,7 @@ export function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
+        <AppFooter />
       </div>
 
     </Router>
