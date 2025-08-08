@@ -4,6 +4,7 @@ import { useUnsavedWarning } from "../customHooks/useUnsavedWarning"
 import { ConfirmDialog } from "./ComfirmDialog"
 import CloseIcon from '@mui/icons-material/Close'
 import { IconButton } from '@mui/material'
+import { showErrorMsg } from '../services/event-bus.service'
 
 export function ProductForm({ product, onSaveProduct, onCancel }) {
     const [formData, handleChange] = useForm(product)
@@ -22,15 +23,15 @@ export function ProductForm({ product, onSaveProduct, onCancel }) {
         const skuNum = Number(sku)
 
         if (!nameToSave || nameToSave.length > 50) {
-            return alert('Name is required and must be up to 50 characters')
+            showErrorMsg('Name is required and must be up to 50 characters')
         }
 
         if (!Number.isFinite(skuNum) || skuNum < 0) {
-            return alert('SKU must be a positive number')
+            return showErrorMsg('SKU must be a positive number')
         }
 
         if (!type) {
-            return alert('Please select a product type')
+            return showErrorMsg('Please select a product type')
         }
 
         onSaveProduct(formData)

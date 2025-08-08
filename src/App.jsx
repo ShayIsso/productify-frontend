@@ -4,12 +4,14 @@ import { HomePage } from './pages/HomePage'
 import { ProductIndex } from './pages/ProductIndex'
 import { ProductEdit } from './pages/ProductEdit'
 import { AppFooter } from './cmps/AppFooter'
+import { UserMsg } from './cmps/UserMsg'
 
 export function App() {
   return (
     <Router>
       <div className="main-layout">
         <AppHeader />
+        <UserMsg />
 
         <main className="flow">
           <Routes>

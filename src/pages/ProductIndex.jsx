@@ -6,6 +6,7 @@ import { Loader } from '../cmps/Loader'
 import { ProductFilter } from '../cmps/ProductFilter'
 import { getExistingProperties } from '../services/util.service'
 import { FaPlus } from "react-icons/fa"
+import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 
 export function ProductIndex() {
     const [searchParams, setSearchParams] = useSearchParams()
@@ -43,8 +44,9 @@ export function ProductIndex() {
         try {
             await productService.remove(productId)
             setProducts(prev => prev.filter(p => p._id !== productId))
+            showSuccessMsg('Product removed')
         } catch {
-            console.log('Failed to delete product')
+            showErrorMsg('Failed to delete product')
         }
     }
 
