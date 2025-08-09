@@ -1,12 +1,7 @@
-export function Loader({ text = 'Loading, please wait...' }) {
-  return (
-    <section className="loader-container">
-      <div className="animation">
-        <span></span>
-        <span className="dot2"></span>
-        <span></span>
-      </div>
-      <p>{text}</p>
-    </section>
-  )
+export function Loader() {
+    return (
+        <div className="loader-wrapper">
+            <span className="loader"></span>
+        </div>
+    )
 }
