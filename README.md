@@ -1,12 +1,77 @@
-# React + Vite
+# Productify – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Productify is a product management interface built with **React** and **Vite**, providing a clean and efficient UI for managing store products.  
+It supports filtering, adding, editing, and removing products, with responsive design and professional data handling.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
+- **Dynamic Filtering** – Search by name, filter by product type, or by date range (synced with query string).
+- **Full CRUD Operations** – Create, Read, Update, and Delete products with form validation.
+- **API Communication** – All actions interact with the backend via Axios requests.
+- **Responsive UI** – Designed with SCSS for flexibility and readability.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech Stack
+- **React 19**
+- **Vite**
+- **SCSS**
+- **React Router DOM**
+- **React Icons**
+- **MUI** (for selected UI components)
+- **Axios** for API requests
+- **Day.js** for date handling
+
+---
+
+## Installation & Setup
+
+1. **Extract the project folder** from the provided ZIP.
+2. Open a terminal inside the extracted folder.
+3. Install dependencies:
+   ```sh
+   npm install
+   ```
+4. Run the development server:
+   ```sh
+   npm run dev
+   ```
+   The app will be available at `http://localhost:5173`.
+
+---
+
+## Project Structure
+
+```
+src/
+ ├── assets/          # Static assets
+ │   ├── favicon/     # Favicons
+ │   ├── font/        # Fonts
+ │   └── styles/      # SCSS files and variables
+ ├── cmps/            # Reusable components
+ ├── customHooks/     # Reusable hooks (e.g., useForm)
+ ├── pages/           # Page-level components
+ ├── services/        # API and utility services
+ ├── App.jsx          # Root component
+ └── main.jsx         # Application entry point
+```
+
+---
+
+## Filtering Logic
+
+* **Search term** – Matches product name.
+* **Type filter** – `vegetable`, `fruit`, or `field`.
+* **Date range** – Filters products by `marketingDate`.
+* **Query string sync** – Filter state is stored in the URL for easy sharing and persistence.
+
+---
+
+## Extra Enhancements
+
+* Advanced filter with multiple criteria.
+* Clear separation of UI and logic for maintainability.
+* Consistent error handling between frontend and backend.
+
+---
