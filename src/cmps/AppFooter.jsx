@@ -4,9 +4,9 @@ export function AppFooter() {
       <small>
         © {new Date().getFullYear()} Productify • CRUD demo
         {" · "}
-        <a href="https://github.com/<you>/<fe-repo>" target="_blank" rel="noreferrer">Frontend</a>
+        <a href="https://github.com/ShayIsso/productify-frontend" target="_blank" rel="noreferrer">Frontend</a>
         {" · "}
-        <a href="https://github.com/<you>/<be-repo>" target="_blank" rel="noreferrer">Backend</a>
+        <a href="https://github.com/ShayIsso/productify-backend" target="_blank" rel="noreferrer">Backend</a>
       </small>
     </footer>
   )
