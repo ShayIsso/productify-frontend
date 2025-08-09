@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { productService } from '../services/product.service'
 import { ProductList } from '../cmps/ProductList'
@@ -12,21 +12,20 @@ import { EmptyState } from '../cmps/EmptyState'
 export function ProductIndex() {
     const [searchParams, setSearchParams] = useSearchParams()
     const [products, setProducts] = useState([])
+    const [filterBy, setFilterBy] = useState(productService.getDefaultFilter())
     const [isLoading, setIsLoading] = useState(false)
 
-    const filterBy = useMemo(
-        () => productService.getFilterFromSearchParams(searchParams),
-        [searchParams]
-    )
+    useEffect(() => {
+        setFilterBy(productService.getFilterFromSearchParams(searchParams))
+    }, [])
 
     useEffect(() => {
         loadProducts(filterBy)
+        setSearchParams(getExistingProperties(filterBy), { replace: true })
     }, [filterBy])
 
-    function onSetFilter(partialFilter) {
-        const updatedFilter = { ...filterBy, ...partialFilter }
-        const paramsToSave = getExistingProperties(updatedFilter)
-        setSearchParams(paramsToSave, { replace: true })
+    function onSetFilterBy(filterBy) {
+        setFilterBy(filterBy)
     }
 
     async function loadProducts(filter) {
@@ -54,7 +53,7 @@ export function ProductIndex() {
     return (
         <section className="product-index container">
             <header className="index-header">
-                <ProductFilter filterBy={filterBy} onSetFilterBy={onSetFilter} />
+                <ProductFilter filterBy={filterBy} onSetFilterBy={onSetFilterBy} onClear={() => onSetFilterBy(productService.getDefaultFilter())} />
 
                 <Link to="/product/edit" className="add">
                     <FaPlus />
@@ -65,7 +64,7 @@ export function ProductIndex() {
             {isLoading ? (
                 <Loader />
             ) : products.length === 0 ? (
-                < EmptyState onClear={() => onSetFilter(productService.getDefaultFilter())} />
+                < EmptyState onClear={() => onSetFilterBy(productService.getDefaultFilter())} />
             ) : (
                 <ProductList products={products} onRemoveProduct={onRemoveProduct} />
             )}

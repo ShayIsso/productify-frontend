@@ -3,7 +3,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import dayjs from 'dayjs'
 
-export function DateRangePicker({ dateFrom, dateTo, onDateChange }) {
+export function DateRangePicker({ dateFrom, dateTo, onChange }) {
   const fmt = 'DD/MM/YYYY'
 
   const baseProps = {
@@ -18,6 +18,10 @@ export function DateRangePicker({ dateFrom, dateTo, onDateChange }) {
     }
   }
 
+  function toISO(val) {
+    return val ? dayjs(val).format('YYYY-MM-DD') : ''
+  }
+
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <div className="date-range">
@@ -26,7 +30,7 @@ export function DateRangePicker({ dateFrom, dateTo, onDateChange }) {
           label="From"
           value={dateFrom ? dayjs(dateFrom) : null}
           onChange={(val) =>
-            onDateChange('dateFrom', val ? dayjs(val).format('YYYY-MM-DD') : '')
+            onChange({ target: { name: 'dateFrom', value: toISO(val), type: 'date' } })
           }
         />
 
@@ -35,7 +39,7 @@ export function DateRangePicker({ dateFrom, dateTo, onDateChange }) {
           label="To"
           value={dateTo ? dayjs(dateTo) : null}
           onChange={(val) =>
-            onDateChange('dateTo', val ? dayjs(val).format('YYYY-MM-DD') : '')
+            onChange({ target: { name: 'dateTo', value: toISO(val), type: 'date' } })
           }
         />
       </div>

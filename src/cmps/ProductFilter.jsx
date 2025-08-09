@@ -1,42 +1,37 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useRef } from 'react'
+import { useForm } from '../customHooks/useForm'
 import { debounce } from '../services/util.service'
-import { useFormRegister } from '../customHooks/useFormRegister'
 import { FaSearch, FaTimes } from 'react-icons/fa'
 import { DateRangePicker } from './DateRangePicker'
 
-const DEFAULT_FILTER = { term: '', type: '', dateFrom: '', dateTo: '' }
+export function ProductFilter({ filterBy, onSetFilterBy, onClear }) {
 
-export function ProductFilter({ filterBy, onSetFilterBy }) {
-    const debouncedSet = useMemo(() => debounce(onSetFilterBy, 400), [onSetFilterBy])
-    const [register, setFields] = useFormRegister(filterBy, debouncedSet)
+    const onSetFilterByDebounce = useRef(debounce(onSetFilterBy, 400)).current
+
+    const [filterByToEdit, handleChange, setFields] = useForm(filterBy, onSetFilterByDebounce)
 
     useEffect(() => {
-        setFields(prev =>
-            JSON.stringify(prev) === JSON.stringify(filterBy) ? prev : { ...filterBy })
-    }, [filterBy, setFields])
+        if (JSON.stringify(filterByToEdit) !== JSON.stringify(filterBy)) {
+            setFields(filterBy)
+        }
+    }, [filterBy])
 
-    function onClear() {
-        setFields(DEFAULT_FILTER)
-        onSetFilterBy(DEFAULT_FILTER)
-    }
-
-    function handleDateChange(field, value) {
-        setFields(prev => ({ ...prev, [field]: value }))
-    }
-
+    const { term, type, dateFrom, dateTo } = filterByToEdit
     return (
         <form className="product-filter" onSubmit={e => e.preventDefault()}>
             <div className="input-icon search">
                 <FaSearch />
                 <input
-                    {...register('term')}
+                    name='term'
                     type="text"
+                    value={term}
+                    onChange={handleChange}
                     placeholder="Search by name…"
                     autoComplete="off"
                 />
             </div>
 
-            <select {...register('type')}>
+            <select name="type" value={type} onChange={handleChange}>
                 <option value="">All types</option>
                 <option value="vegetable">Vegetable</option>
                 <option value="fruit">Fruit</option>
@@ -45,9 +40,9 @@ export function ProductFilter({ filterBy, onSetFilterBy }) {
 
             <div className="date-range">
                 <DateRangePicker
-                    dateFrom={filterBy.dateFrom}
-                    dateTo={filterBy.dateTo}
-                    onDateChange={handleDateChange}
+                    dateFrom={dateFrom}
+                    dateTo={dateTo}
+                    onChange={handleChange}
                 />
             </div>
 
